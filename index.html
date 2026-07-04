@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegance & Co. | Premium Menswear Showroom</title>
+    <meta name="description" content="Discover unparalleled craftsmanship at Elegance & Co. Bespoke suits, tuxedos, and premium accessories for the modern gentleman.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-light text-dark">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top glass-nav" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand font-playfair fs-3 text-dark" href="#">Elegance & Co.</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto py-4 py-lg-0">
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4 text-dark" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4 text-dark" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4 text-dark" href="#collections">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4 text-dark" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4 text-dark" href="#heritage">Heritage</a></li>
+
+                    <li class="nav-item" id="navSignIn">
+                        <a class="nav-link px-lg-3 py-3 py-lg-4 text-dark fw-bold" href="#signInModal" data-bs-toggle="modal">Sign In</a>
+                    </li>
+                    <li class="nav-item dropdown d-none" id="navUserAccount">
+                        <a class="nav-link dropdown-toggle px-lg-3 py-3 py-lg-4 text-dark fw-bold" href="#" id="userAccountText" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            My Account
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end border-light shadow-sm" aria-labelledby="userAccountText">
+                            <li><a class="dropdown-item font-lato" href="#" onclick="alert('Profile Placeholder')">Profile</a></li>
+                            <li><a class="dropdown-item font-lato" href="#" onclick="alert('Bookings Placeholder')">My Bookings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item font-lato text-danger" href="#" id="signOutBtn">Sign Out</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-lg-3 py-3 py-lg-4 text-dark position-relative" href="#" data-click="toggleWishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="position-absolute top-25 start-75 translate-middle badge rounded-pill bg-danger text-white" id="wishlistCount" style="display:none; font-size:0.6rem;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-lg-3 py-3 py-lg-4 text-dark position-relative" href="#" data-click="toggleCart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="position-absolute top-25 start-75 translate-middle badge rounded-pill bg-danger text-white" id="cartCount" style="display:none; font-size:0.6rem;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-lg-3 py-3 py-lg-4 btn btn-outline-gold ms-lg-3 text-uppercase" href="#bookingModal" data-bs-toggle="modal">Book Fitting</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="masthead d-flex align-items-center justify-content-center position-relative" id="hero">
+        <div class="overlay"></div>
+        <div class="container text-center text-white position-relative z-index-2 fade-in-up">
+            <h1 class="font-playfair display-2 fw-bold mb-3">Redefining the Modern Gentleman</h1>
+            <p class="lead font-lato mb-5">Impeccable tailoring. Uncompromising quality. Your bespoke journey begins here.</p>
+            <a class="btn btn-gold btn-xl text-uppercase px-5 py-3" href="#collections">Explore the Collection</a>
+        </div>
+    </header>
+
+    <!-- Collections Section -->
+    <section class="page-section py-3 py-md-5" id="collections" style="scroll-margin-top: 70px;">
+        <div class="container mt-3 mt-md-5">
+            <div class="text-center mb-2 mb-md-4 fade-in-scroll">
+                <h2 class="section-heading text-uppercase font-playfair text-gold">The Collection</h2>
+                <h3 class="section-subheading text-muted font-lato">Curated masterpieces for every occasion.</h3>
+            </div>
+            
+            <!-- Search & Sort Bar -->
+            <div class="row mb-2 mb-md-4 fade-in-scroll align-items-center justify-content-between">
+                <div class="col-md-4 mb-2 mb-md-0">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
+                        <input type="text" class="form-control border-start-0 ps-0" id="searchInput" placeholder="Search collection...">
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex justify-content-md-end">
+                    <select class="form-select w-auto" id="sortSelect">
+                        <option value="default">Sort by Default</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Filters -->
+            <div class="row mb-3 mb-md-4 fade-in-scroll">
+                <div class="col-12 d-flex justify-content-center flex-wrap gap-1 gap-md-2" id="filter-buttons">
+                    <button class="btn btn-outline-gold active" data-filter="all">All</button>
+                    <button class="btn btn-outline-gold" data-filter="men">Men</button>
+                    <button class="btn btn-outline-gold" data-filter="women">Women</button>
+                    <button class="btn btn-outline-gold" data-filter="kids">Kids</button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="row justify-content-center" id="product-grid">
+                <!-- Products will be dynamically injected here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lookbook Section -->
+    <section class="page-section bg-light py-5" id="lookbook">
+        <div class="container py-5">
+            <div class="text-center mb-5 fade-in-scroll">
+                <h2 class="section-heading text-uppercase font-playfair text-gold">The Lookbook</h2>
+                <h3 class="section-subheading text-muted font-lato">Inspiration for the modern gentleman.</h3>
+            </div>
+            <div class="row fade-in-scroll">
+                <div class="col-md-4">
+                    <div class="lookbook-item">
+                        <img src="images/summer_wedding_suit.png" alt="Summer Wedding Look">
+                        <div class="lookbook-overlay">
+                            <h5>The Summer Wedding</h5>
+                            <p>Lightweight linen, perfectly tailored for the heat.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="lookbook-item">
+                        <img src="https://images.unsplash.com/photo-1598808503746-f34c53b9323e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Boardroom Power Look">
+                        <div class="lookbook-overlay">
+                            <h5>The Boardroom</h5>
+                            <p>Command attention with a classic navy pinstripe.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="lookbook-item">
+                        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Black Tie Gala Look">
+                        <div class="lookbook-overlay">
+                            <h5>The Gala</h5>
+                            <p>Timeless tuxedo elegance for your most important nights.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="page-section py-5 bg-white" id="testimonials">
+        <div class="container py-5">
+            <div class="text-center mb-5 fade-in-scroll">
+                <h2 class="section-heading text-uppercase font-playfair text-gold">Client Testimonials</h2>
+            </div>
+            <div class="row justify-content-center fade-in-scroll">
+                <div class="col-lg-8">
+                    <div id="testimonialCarousel" class="carousel slide testimonial-carousel" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active testimonial-item">
+                                <i class="fas fa-quote-left testimonial-icon"></i>
+                                <p class="testimonial-text">"The bespoke process at Elegance & Co. was an absolute pleasure. My suit fits impeccably, and the attention to detail is unmatched. I will definitely be returning."</p>
+                                <h5 class="testimonial-author">- James R.</h5>
+                            </div>
+                            <div class="carousel-item testimonial-item">
+                                <i class="fas fa-quote-left testimonial-icon"></i>
+                                <p class="testimonial-text">"I needed a tuxedo for a last-minute black tie event. Not only did they accommodate my tight timeline, but the final product made me feel like James Bond."</p>
+                                <h5 class="testimonial-author">- Michael T.</h5>
+                            </div>
+                            <div class="carousel-item testimonial-item">
+                                <i class="fas fa-quote-left testimonial-icon"></i>
+                                <p class="testimonial-text">"Their styling consultation completely revamped my wardrobe. The fabrics are world-class, and the customer service is truly premium."</p>
+                                <h5 class="testimonial-author">- Arthur P.</h5>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev d-none d-md-block" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true" style="filter: invert(1) grayscale(100); opacity: 0.2;"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next d-none d-md-block" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true" style="filter: invert(1) grayscale(100); opacity: 0.2;"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="page-section bg-white py-5 shadow-sm" id="services">
+        <div class="container py-5">
+            <div class="text-center mb-5 fade-in-scroll">
+                <h2 class="section-heading text-uppercase font-playfair text-gold">Bespoke Services</h2>
+                <h3 class="section-subheading text-muted font-lato">Tailored to your exact specifications.</h3>
+            </div>
+            <div class="row text-center fade-in-scroll">
+                <div class="col-md-4 mb-4 mb-md-0 service-card">
+                    <span class="fa-stack fa-4x mb-4 text-gold">
+                        <i class="fas fa-circle fa-stack-2x"></i>
+                        <i class="fas fa-cut fa-stack-1x fa-inverse text-white"></i>
+                    </span>
+                    <h4 class="my-3 font-playfair">Made to Measure</h4>
+                    <p class="text-muted font-lato">Experience the perfect fit. Our master tailors take over 30 precise measurements to craft a garment uniquely yours.</p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0 service-card">
+                    <span class="fa-stack fa-4x mb-4 text-gold">
+                        <i class="fas fa-circle fa-stack-2x"></i>
+                        <i class="fas fa-gem fa-stack-1x fa-inverse text-white"></i>
+                    </span>
+                    <h4 class="my-3 font-playfair">Styling Consultation</h4>
+                    <p class="text-muted font-lato">Unsure of what suits you best? Our expert stylists will guide you through fabrics, cuts, and accessories.</p>
+                </div>
+                <div class="col-md-4 service-card">
+                    <span class="fa-stack fa-4x mb-4 text-gold">
+                        <i class="fas fa-circle fa-stack-2x"></i>
+                        <i class="fas fa-truck-fast fa-stack-1x fa-inverse text-white"></i>
+                    </span>
+                    <h4 class="my-3 font-playfair">Express Alterations</h4>
+                    <p class="text-muted font-lato">Need it for an event this weekend? We offer expedited alteration services to ensure you look your best, on time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Heritage Section -->
+    <section class="page-section py-5 bg-light" id="heritage">
+        <div class="container py-5">
+            <div class="row align-items-center fade-in-scroll">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="images/suit.png" class="img-fluid rounded shadow-lg border-gold" alt="Tailoring craft">
+                </div>
+                <div class="col-lg-6 px-lg-5">
+                    <h2 class="font-playfair text-gold mb-4">Our Heritage</h2>
+                    <p class="font-lato lead text-dark">Founded on the principles of classic sartorial elegance, Elegance & Co. has been dressing distinguished gentlemen since 1995.</p>
+                    <p class="font-lato text-muted">We source only the finest fabrics from renowned mills in Italy and England. Every stitch, every lapel, every buttonhole is a testament to our commitment to the art of tailoring. When you wear our creations, you wear a legacy.</p>
+                    <a href="#bookingModal" data-bs-toggle="modal" class="btn btn-outline-gold mt-3">Experience the Legacy</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="page-section py-5 bg-white" id="faq">
+        <div class="container py-5">
+            <div class="text-center mb-5 fade-in-scroll">
+                <h2 class="section-heading text-uppercase font-playfair text-gold">Frequently Asked Questions</h2>
+            </div>
+            <div class="row justify-content-center fade-in-scroll">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item border-light">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button bg-light text-black font-playfair collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                    How long does a bespoke suit take to make?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body font-lato text-black bg-white">
+                                    Our typical turnaround time for a fully bespoke suit is 6 to 8 weeks. This includes your initial consultation, one or two basted fittings, and the final fitting. For urgent requests, we do offer an expedited service subject to availability.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-light">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button bg-light text-black font-playfair collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Do I need to make an appointment?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body font-lato text-black bg-white">
+                                    Yes, we work strictly by appointment to ensure every client receives our undivided attention. You can easily book a fitting online using our booking portal.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-light">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button bg-light text-black font-playfair collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    What fabrics do you offer?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body font-lato text-black bg-white">
+                                    We source our fabrics from the world's most renowned mills in Italy and England, including Loro Piana, Ermenegildo Zegna, and Holland & Sherry. We carry over 5,000 swatches of wool, silk, linen, and cashmere.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5 bg-dark border-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0 text-center text-lg-start">
+                    <h4 class="font-playfair text-gold mb-3">Elegance & Co.</h4>
+                    <p class="text-muted font-lato">123 Savile Row,<br>London, UK W1S 3PR</p>
+                    <p class="text-muted font-lato mb-0">contact@eleganceco.com</p>
+                </div>
+                
+                <div class="col-lg-4 mb-4 mb-lg-0 text-center">
+                    <h5 class="font-lato text-dark mb-3 fw-bold">Follow Us</h5>
+                    <a class="btn btn-light shadow-sm btn-social mx-2 text-gold" href="https://twitter.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-light shadow-sm btn-social mx-2 text-gold" href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-light shadow-sm btn-social mx-2 text-gold" href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                </div>
+                
+                <div class="col-lg-4 text-center text-lg-end">
+                    <div class="text-muted font-lato small mt-3">
+                        &copy; 2026 Elegance & Co. All Rights Reserved. <br>
+                        <a class="text-muted text-decoration-none me-2" href="#!">Privacy Policy</a> |
+                        <a class="text-muted text-decoration-none ms-2" href="#!">Terms of Use</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sign In Modal -->
+    <div class="modal fade" id="signInModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-white border-0 shadow-lg text-dark">
+                <div class="modal-header border-bottom border-light">
+                    <h5 class="modal-title font-playfair text-gold fs-3" id="signInTitle">Member Sign In</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-5">
+                    <form id="signInForm" class="needs-validation" novalidate>
+                        <div class="mb-3" id="nameFieldGroup" style="display: none;">
+                            <label for="regName" class="form-label font-lato">Full Name</label>
+                            <input type="text" class="form-control bg-light text-dark border-light" id="regName" placeholder="e.g. John Doe">
+                        </div>
+                        <div class="mb-3">
+                            <label for="signInEmail" class="form-label font-lato">Email Address</label>
+                            <input type="email" class="form-control bg-light text-dark border-light" id="signInEmail" placeholder="name@example.com" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="signInPassword" class="form-label font-lato">Password</label>
+                            <input type="password" class="form-control bg-light text-dark border-light" id="signInPassword" placeholder="Enter your password" required>
+                        </div>
+                        <div class="text-center mb-3">
+                            <button type="submit" class="btn btn-gold px-5 py-2 text-uppercase w-100" id="signInSubmitBtn">Sign In</button>
+                        </div>
+                        <div class="text-center font-lato text-muted">
+                            <span id="signInPrompt">Don't have an account? <a href="#" id="showRegisterBtn" class="text-gold fw-bold">Register here</a></span>
+                            <span id="registerPrompt" class="d-none">Already have an account? <a href="#" id="showSignInBtn" class="text-gold fw-bold">Sign In</a></span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-white border-0 shadow-lg text-dark">
+                <div class="modal-header border-bottom border-light">
+                    <h5 class="modal-title font-playfair text-gold fs-3" id="modalProductName">Product Name</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row">
+                        <div class="col-md-6 mb-4 mb-md-0">
+                            <img src="" id="modalProductImage" class="img-fluid rounded shadow-sm mb-3 main-gallery-img" alt="Product Image" style="transition: opacity 0.3s ease;">
+                            <div class="d-flex gap-2" id="modalThumbnails">
+                                <!-- Thumbnails injected here -->
+                            </div>
+                        </div>
+                        <div class="col-md-6 d-flex flex-column justify-content-center">
+                            <h4 class="font-playfair mb-3 text-dark">Details</h4>
+                            <p class="text-muted font-lato" id="modalProductDesc">Description goes here.</p>
+                            <h3 class="text-gold font-lato fw-bold mb-4" id="modalProductPrice">₹0</h3>
+                            
+                            <ul class="list-unstyled font-lato text-muted mb-4">
+                                <li class="mb-2"><i class="fas fa-check text-gold me-2"></i> Premium Quality Materials</li>
+                                <li class="mb-2"><i class="fas fa-check text-gold me-2"></i> Expert Craftsmanship</li>
+                                <li><i class="fas fa-check text-gold me-2"></i> Custom Fitting Available</li>
+                            </ul>
+                            
+                            <div class="d-flex gap-2 mt-auto">
+                                <button class="btn btn-gold px-4 py-3 text-uppercase flex-grow-1" onclick="bookFromProduct()">Book Fitting</button>
+                                <button class="btn btn-outline-dark px-3 py-3" id="modalAddToCartBtn" title="Add to Cart"><i class="fas fa-cart-plus"></i></button>
+                                <button class="btn btn-outline-danger px-3 py-3" id="modalAddWishlistBtn" title="Add to Wishlist"><i class="fas fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-white border-0 shadow-lg text-dark">
+                <div class="modal-header border-bottom border-light">
+                    <h5 class="modal-title font-playfair text-gold fs-3">Book a Fitting Appointment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-5">
+                    <form id="bookingForm">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label font-lato">Full Name</label>
+                                <input type="text" class="form-control bg-light text-dark border-light" id="name" placeholder="John Doe" required>
+                            </div>
+                            <div class="col-md-6 mt-3 mt-md-0">
+                                <label for="email" class="form-label font-lato">Email Address</label>
+                                <input type="email" class="form-control bg-light text-dark border-light" id="email" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="date" class="form-label font-lato">Preferred Date</label>
+                                <input type="date" class="form-control bg-light text-dark border-light" id="date" required>
+                            </div>
+                            <div class="col-md-6 mt-3 mt-md-0">
+                                <label for="service" class="form-label font-lato">Service Required</label>
+                                <select class="form-select bg-light text-dark border-light" id="service">
+                                    <option value="bespoke">Bespoke Suit</option>
+                                    <option value="tuxedo">Tuxedo Fitting</option>
+                                    <option value="alterations">Alterations</option>
+                                    <option value="consultation">Styling Consultation</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="fittingSize" class="form-label font-lato">Estimated Size (Optional)</label>
+                            <input type="text" class="form-control bg-light text-dark border-light" id="fittingSize" placeholder="e.g., 40R Jacket, 32 Waist">
+                            <div class="form-text text-muted small">Helps us prepare pieces before your arrival.</div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="notes" class="form-label font-lato">Additional Notes (Optional)</label>
+                            <textarea class="form-control bg-light text-dark border-light" id="notes" rows="3" placeholder="Any specific requirements or details we should know..."></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-gold px-5 py-2 text-uppercase w-100">Confirm Appointment</button>
+                        </div>
+                    </form>
+
+                    <!-- Success View -->
+                    <div id="bookingSuccess" class="d-none text-center py-4">
+                        <i class="fas fa-check-circle text-success mb-3" style="font-size: 4rem;"></i>
+                        <h4 class="font-playfair text-gold mb-3">Appointment Scheduled!</h4>
+                        <p class="font-lato text-muted mb-4">Your date has been fixed. We have sent a confirmation to your email along with further instructions.</p>
+                        <div class="p-3 bg-light text-dark rounded mb-4 shadow-sm text-start">
+                            <p class="mb-2"><i class="fas fa-calendar-alt text-gold me-2"></i> <strong>Date:</strong> <span id="successDate"></span></p>
+                            <p class="mb-2"><i class="fas fa-cut text-gold me-2"></i> <strong>Service:</strong> <span id="successService"></span></p>
+                        </div>
+                        <button type="button" class="btn btn-outline-gold px-5" data-bs-dismiss="modal">Done</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title font-playfair text-gold" id="cartOffcanvasLabel">Your Cart</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartItemsContainer" class="flex-grow-1 overflow-auto">
+                <!-- Cart items injected here -->
+            </div>
+            <div class="border-top pt-3 mt-auto">
+                <div class="d-flex justify-content-between mb-3 font-lato fw-bold">
+                    <span>Total:</span>
+                    <span id="cartTotal" class="text-gold">₹0</span>
+                </div>
+                <button class="btn btn-gold w-100 text-uppercase" onclick="checkout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistOffcanvas" aria-labelledby="wishlistOffcanvasLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title font-playfair text-gold" id="wishlistOffcanvasLabel">Your Wishlist</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="wishlistItemsContainer" class="flex-grow-1 overflow-auto">
+                <!-- Wishlist items injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-white border-0 shadow-lg text-dark">
+                <div class="modal-header border-bottom border-light">
+                    <h5 class="modal-title font-playfair text-gold fs-3">Checkout</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-5">
+                    <form id="checkoutForm" class="needs-validation" novalidate>
+                        <h5 class="font-playfair text-dark mb-3">Shipping Details</h5>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label font-lato">Full Name</label>
+                                <input type="text" class="form-control bg-light text-dark border-light" placeholder="e.g. James Bond" required>
+                            </div>
+                            <div class="col-md-6 mt-3 mt-md-0">
+                                <label class="form-label font-lato">Email Address</label>
+                                <input type="email" class="form-control bg-light text-dark border-light" placeholder="e.g. james@example.com" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label font-lato">Address</label>
+                            <input type="text" class="form-control bg-light text-dark border-light" placeholder="123 Savile Row, London" required>
+                        </div>
+                        
+                        <h5 class="font-playfair text-dark mb-3">Payment Information</h5>
+                        <div class="mb-4 d-flex gap-3 flex-wrap">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="payCard" value="card" checked>
+                                <label class="form-check-label font-lato" for="payCard"><i class="fas fa-credit-card me-2 text-gold"></i>Credit Card</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="payUpi" value="upi">
+                                <label class="form-check-label font-lato" for="payUpi"><i class="fas fa-qrcode me-2 text-primary"></i>UPI</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="payCod" value="cod">
+                                <label class="form-check-label font-lato" for="payCod"><i class="fas fa-money-bill-wave me-2 text-success"></i>Cash on Delivery</label>
+                            </div>
+                        </div>
+
+                        <div id="cardDetailsContainer">
+                            <div class="mb-3">
+                                <label class="form-label font-lato">Name on Card</label>
+                                <input type="text" class="form-control bg-light text-dark border-light" id="cardName" placeholder="e.g. J BOND" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label font-lato">Card Number</label>
+                                <input type="text" class="form-control bg-light text-dark border-light" id="cardNumber" placeholder="0000 0000 0000 0000" required>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-6">
+                                    <label class="form-label font-lato">Expiry (MM/YY)</label>
+                                    <input type="text" class="form-control bg-light text-dark border-light" id="cardExpiry" placeholder="MM/YY" required>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label font-lato">CVV</label>
+                                    <input type="text" class="form-control bg-light text-dark border-light" id="cardCvv" placeholder="123" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="upiDetailsContainer" class="d-none mb-4">
+                            <div class="mb-3">
+                                <label class="form-label font-lato">UPI ID / VPA</label>
+                                <input type="text" class="form-control bg-light text-dark border-light" id="upiId" placeholder="e.g. yourname@upi">
+                            </div>
+                            <p class="font-lato text-muted small mt-2">Open your UPI app and approve the payment request after clicking "Pay Now".</p>
+                        </div>
+                        
+                        <div id="codContainer" class="d-none mb-4 text-center p-4 bg-light rounded border border-light">
+                            <i class="fas fa-hand-holding-usd text-success mb-2 fs-3"></i>
+                            <p class="font-lato text-muted mb-0">You will pay with cash upon delivery of your order.</p>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-gold px-5 py-3 text-uppercase w-100 fw-bold" id="checkoutSubmitBtn">Pay Now</button>
+                        </div>
+                    </form>
+
+                    <!-- Checkout Success View -->
+                    <div id="checkoutSuccess" class="d-none text-center py-4">
+                        <i class="fas fa-check-circle text-success mb-3" style="font-size: 4rem;"></i>
+                        <h4 class="font-playfair text-gold mb-3">Order Confirmed!</h4>
+                        <p class="font-lato text-muted mb-4">Thank you for your purchase. Your order is being processed.</p>
+                        <button type="button" class="btn btn-outline-gold px-5" data-bs-dismiss="modal">Continue Shopping</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container position-fixed top-0 end-0 p-3 mt-5" style="z-index: 1060;" id="toastContainer">
+        <!-- Appointment Toast -->
+        <div id="appointmentToast" class="toast align-items-center text-white bg-success border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body font-lato">
+                    <i class="fas fa-check-circle me-2"></i> Appointment successfully scheduled!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+        <!-- Global Toast Template -->
+        <div id="globalToast" class="toast align-items-center text-white bg-dark border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body font-lato" id="globalToastMessage">
+                    <i class="fas fa-info-circle me-2"></i> Notification
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/framework.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
